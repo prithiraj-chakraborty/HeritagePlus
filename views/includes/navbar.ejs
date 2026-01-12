@@ -1,0 +1,151 @@
+<!-- Navbar -->
+<style>
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #8b5e34;
+    color: #fff8dc;
+    padding: 12px 40px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 120;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo i {
+    font-size: 1.4rem;
+    color: #f7e9d6;
+    background: rgba(0,0,0,0.06);
+    padding: 8px;
+    border-radius: 50%;
+  }
+  .logo span {
+    font-weight: 700;
+    color: #fff8dc;
+    letter-spacing: 0.6px;
+  }
+
+  .nav-links, .nav-right {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-links a {
+    color: #fff8dc;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .nav-links a:hover {
+    color: #ffe4b5;
+    transform: translateY(-1px);
+  }
+
+  .login-btn {
+    background: transparent;
+    border: 1.5px solid #ffe4b5;
+    color: #fff8dc;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .login-btn:hover {
+    background: #ffe4b5;
+    color: #8b5e34;
+  }
+
+  .menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: #fff8dc;
+    font-size: 1.6rem;
+  }
+
+  /* Small Screens */
+  @media (max-width: 780px) {
+    .menu-toggle {
+      display: block;
+    }
+
+    .nav-links, .nav-right {
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      top: 65px;
+      left: 0;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      padding: 20px 0;
+      text-align: center;
+      z-index: 15;
+    }
+
+    .nav-links li, .nav-right li {
+      margin: 10px 0;
+    }
+
+    .nav-links.active, .nav-right.active {
+      display: flex;
+      animation: fadeInNav 0.3s ease;
+    }
+
+    @keyframes fadeInNav {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+</style>
+
+<nav class="navbar">
+  <div class="logo">
+    <i class="fa-solid fa-feather"></i>
+    <span>HeritagePlus</span>
+  </div>
+
+  <button class="menu-toggle" id="menuToggle">
+    <i class="fa-solid fa-bars"></i>
+  </button>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="/">Home</a></li>
+    <li><a href="/about">Services</a></li>
+    <li><a href="/contact">Contact</a></li>
+    <li><a href="/myphotos">History</a></li>
+  </ul>
+
+  <ul class="nav-right" id="navRight">
+    <% if (!currentUser) { %>
+      <li><a href="/login"><button class="login-btn">Log In</button></a></li>
+      <li><a href="/signup"><button class="login-btn">Sign Up</button></a></li>
+    <% } %>
+    <% if (currentUser) { %>
+      <li><a href="/profile" style="color:#fff8dc;text-decoration:none;"><i class="fa-regular fa-user"></i> &nbsp; <%= currentUser.username || 'Profile' %></a></li>
+      <li><a href="/logout"><button class="login-btn">Log Out</button></a></li>
+    <% } %>
+  </ul>
+</nav>
+
+<script>
+  document.getElementById("menuToggle").addEventListener("click", function () {
+    const navLinks = document.getElementById("navLinks");
+    const navRight = document.getElementById("navRight");
+    navLinks.classList.toggle("active");
+    navRight.classList.toggle("active");
+
+    const icon = this.querySelector("i");
+    icon.classList.toggle("fa-bars");
+    icon.classList.toggle("fa-xmark");
+  });
+</script>

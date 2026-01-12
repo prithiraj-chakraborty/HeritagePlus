@@ -1,0 +1,349 @@
+<% layout('layouts/boilerplate') %>
+
+<style>
+  /* Page / background */
+  .studio-page {
+    min-height: 90vh;
+    padding: 110px 20px; /* room for fixed navbar */
+    background: transparent; /* use heritage-theme background */
+    color: #3b2c1a;
+  }
+
+  /* Two-column layout */
+  .studio-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+    align-items: start;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* Left preview card */
+  .preview-card {
+    background: rgba(255,255,250,0.96);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 18px 38px rgba(0,0,0,0.08);
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+
+  .preview-head {
+    display:flex;
+    gap: 24px;
+    align-items:center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+  .preview-head > div { width: 50%; text-align:center; }
+  .preview-head h4 {
+    margin: 0;
+    font-weight: 700;
+    color: #3b2c1a;
+  }
+
+  .thumbs {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+
+  .thumb {
+    width: 230px;
+    height: 260px;
+    border-radius: 14px;
+    background: #fffdfa;
+    border: 1px solid rgba(0,0,0,0.06);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display:block;
+  }
+
+  .studio-start {
+    display:block;
+    width: 100%;
+    background: #bdaaa0; /* muted start bar */
+    color: #fff;
+    border-radius: 30px;
+    border: none;
+    padding: 16px 18px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-top: 6px;
+    cursor: pointer;
+    transition: all .18s ease;
+  }
+  .studio-start:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+
+  /* Right upload card */
+  .upload-card {
+    background: rgba(255,255,250,0.96);
+    border-radius: 20px;
+    padding: 36px;
+    box-shadow: 0 18px 38px rgba(0,0,0,0.08);
+    border: 1px solid rgba(0,0,0,0.04);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height: 360px;
+  }
+
+  .drop-area {
+    width: 100%;
+    max-width: 520px;
+    border-radius: 16px;
+    border: 4px dashed rgba(184,137,97,0.25);
+    padding: 48px 34px;
+    text-align:center;
+    background: #fffdfa;
+  }
+
+  .drop-icon {
+    font-size: 46px;
+    color: #8b5e34;
+    margin-bottom: 10px;
+  }
+
+  .drop-title {
+    font-weight: 700;
+    color: #4b3627;
+    margin-bottom: 8px;
+    font-size: 1.15rem;
+  }
+
+  .choose-btn {
+    display:inline-block;
+    margin-top: 18px;
+    background: #8b5e34;
+    color: #fff8dc;
+    border: none;
+    padding: 12px 26px;
+    border-radius: 24px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* hidden file input visually */
+  .file-input { display:none; }
+
+  /* loader */
+  .loader {
+    display:none;
+    margin: 18px auto 0;
+    border-radius:50%;
+    width:46px;
+    height:46px;
+    border:6px solid rgba(245,230,215,0.6);
+    border-top:6px solid #8b5e34;
+    animation: spin 1s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* small helper */
+  .muted { color: rgba(59,44,26,0.6); }
+
+  /* responsive */
+  @media (max-width: 980px) {
+    .studio-grid { grid-template-columns: 1fr; }
+    .thumb { width: 45%; height: 220px; }
+    .thumbs { justify-content: space-between; padding: 0 16px; }
+    .preview-head { gap: 10px; }
+    .upload-card { padding: 20px; }
+    .drop-area { padding: 32px 20px; }
+  }
+
+  /* small select style */
+  .mode-select {
+    margin-top: 12px;
+    display:flex;
+    gap:8px;
+    justify-content:center;
+    align-items:center;
+  }
+  .mode-select select {
+    border-radius: 10px;
+    padding: 8px 12px;
+    border: 1px solid #e5d8cc;
+    background: #fffdfa;
+    color: #5a4030;
+  }
+
+  .studio-start{
+    text-decoration:none;
+    text-align:center;
+  }
+</style>
+
+<body class="heritage-theme">
+  <div class="left-overlay"></div>
+
+  <div class="studio-page">
+    <div class="container studio-grid">
+
+      <!-- LEFT: previews + start -->
+      <div class="preview-card">
+        <div class="preview-head">
+          <div><h4>Original</h4></div>
+          <div><h4>Restored</h4></div>
+        </div>
+
+        <div class="thumbs">
+          <!-- original preview -->
+          <div class="thumb" id="originalThumb">
+            <img id="originalImg" src="<%= (typeof previewUrl !== 'undefined' && previewUrl) ? previewUrl : '/images/placeholder-original.png' %>" alt="Original preview">
+          </div>
+
+          <!-- restored preview -->
+          <div class="thumb" id="restoredThumb">
+            <img id="restoredImg" src="<%= (typeof restoredUrl !== 'undefined' && restoredUrl) ? restoredUrl : '/images/placeholder-restored.png' %>" alt="Restored preview">
+          </div>
+        </div>
+
+        <!-- mode select (photo / writing / manuscript) -->
+        <div class="mode-select">
+          <label for="modeSelect" class="muted">Mode:</label>
+          <select id="modeSelect" name="mode" aria-label="restore mode">
+            <option value="photo" <%= (typeof lastMode !== 'undefined' && lastMode==='photo') ? 'selected' : '' %>>Photo</option>
+            <!--<option value="writing" <%= (typeof lastMode !== 'undefined' && lastMode==='writing') ? 'selected' : '' %>>Writing</option>
+            <option value="manuscript" <%= (typeof lastMode !== 'undefined' && lastMode==='manuscript') ? 'selected' : '' %>>Manuscript</option>-->
+          </select>
+        </div>
+
+        <!-- START triggers submit of the upload form (JS will submit) -->
+        <button id="startButton" class="studio-start">RESTORE ➜</button>
+
+        <!-- If restoredUrl exists, show download -->
+        <% if (typeof restoredUrl !== 'undefined' && restoredUrl) { %>
+          <a href="<%= restoredUrl %>" download="restored_image.jpg" class="studio-start" style="background:#4a8a3f;margin-top:12px;">Download Restored</a>
+        <% } %>
+      </div>
+
+      <!-- RIGHT: upload area (form posts to /restore) -->
+      <div class="upload-card">
+        <form id="uploadForm" action="/restore" method="POST" enctype="multipart/form-data" style="width:100%;display:flex;justify-content:center;">
+          <!-- mode input will be set dynamically from dropdown (kept default in hidden input too) -->
+          <input type="hidden" id="modeField" name="mode" value="<%= (typeof lastMode !== 'undefined' ? lastMode : 'photo') %>">
+
+          <div class="drop-area" id="dropArea">
+            <div class="drop-icon">⤴︎</div>
+            <div class="drop-title">Drag and drop an image or</div>
+            <div class="muted">High quality scans work best for restoration</div>
+
+            <input id="fileInput" class="file-input" name="image" type="file" accept="image/*" />
+            <div>
+              <label for="fileInput" class="choose-btn">CHOOSE FILE</label>
+            </div>
+
+            <div id="dropHelp" class="muted" style="margin-top:10px;font-size:0.9rem;">Supported: JPG, PNG. Max 10MB</div>
+            <div id="uploadLoader" class="loader" aria-hidden="true"></div>
+          </div>
+        </form>
+      </div>
+
+    </div> <!-- /studio-grid -->
+  </div> <!-- /studio-page -->
+
+  <!-- Keep flash messages (rendered by server) -->
+  <div class="container" style="max-width:1100px;margin-top:18px;">
+    <% if (success && success.length > 0) { %>
+      <div class="alert alert-success"><%= success %></div>
+    <% } %>
+    <% if (error && error.length > 0) { %>
+      <div class="alert alert-danger"><%= error %></div>
+    <% } %>
+  </div>
+
+<script>
+  // Elements
+  const fileInput = document.getElementById('fileInput');
+  const dropArea = document.getElementById('dropArea');
+  const originalImg = document.getElementById('originalImg');
+  const restoredImg = document.getElementById('restoredImg');
+  const uploadForm = document.getElementById('uploadForm');
+  const startButton = document.getElementById('startButton');
+  const uploadLoader = document.getElementById('uploadLoader');
+  const modeSelect = document.getElementById('modeSelect');
+  const modeField = document.getElementById('modeField');
+
+  // Helper: show preview in original thumb
+  function showPreview(file) {
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    originalImg.src = url;
+  }
+
+  // Drag & Drop events
+  ['dragenter','dragover'].forEach(ev => {
+    dropArea.addEventListener(ev, (e) => {
+      e.preventDefault(); e.stopPropagation();
+      dropArea.style.borderColor = 'rgba(184,137,97,0.55)';
+      dropArea.style.background = 'rgba(249,244,240,0.7)';
+    });
+  });
+
+  ['dragleave','drop'].forEach(ev => {
+    dropArea.addEventListener(ev, (e) => {
+      e.preventDefault(); e.stopPropagation();
+      dropArea.style.borderColor = 'rgba(184,137,97,0.25)';
+      dropArea.style.background = 'transparent';
+    });
+  });
+
+  // Handle drop
+  dropArea.addEventListener('drop', (e) => {
+    const dt = e.dataTransfer;
+    const file = dt.files && dt.files[0];
+    if (file) {
+      fileInput.files = dt.files; // set input's files so form submission works
+      showPreview(file);
+    }
+  });
+
+  // When user selects file via dialog
+  fileInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      showPreview(file);
+    }
+  });
+
+  // Keep hidden mode input in sync with dropdown on page
+  modeSelect.addEventListener('change', () => {
+    modeField.value = modeSelect.value;
+  });
+
+  // START button submits the form
+  startButton.addEventListener('click', () => {
+    // ensure file is selected
+    if (!fileInput.files || fileInput.files.length === 0) {
+      alert('Please choose a file first (drop or click CHOOSE FILE).');
+      return;
+    }
+    // ensure mode field is updated
+    modeField.value = modeSelect.value;
+
+    uploadLoader.style.display = 'block';
+    // submit the native form (will call your backend /restore route)
+    uploadForm.submit();
+  });
+
+  // Optional: show loader on manual form submit (in case user hits enter)
+  uploadForm.addEventListener('submit', () => {
+    uploadLoader.style.display = 'block';
+  });
+
+  // If server rendered a restoredUrl, restoredImg is already set by server.
+  // If you want to update restoredImg asynchronously (fetch returned image), implement fetch and update restoredImg.src.
+</script>
+</body>

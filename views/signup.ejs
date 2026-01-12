@@ -1,0 +1,111 @@
+<% layout('layouts/boilerplate') %>
+
+<style>
+  body {
+    background: url('/images/bg-paper.jpg') no-repeat center center/cover;
+    font-family: 'Poppins', sans-serif;
+    color: #3b2c1a;
+    min-height: 100vh;
+  }
+
+  .signup-container {
+    max-width: 460px;
+    margin: 120px auto;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    padding: 40px 45px;
+    text-align: center;
+  }
+
+  .signup-container h2 {
+    color: #3b2c1a;
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    font-weight: 700;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  label {
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #5e4632;
+  }
+
+  input {
+    padding: 12px 15px;
+    border-radius: 12px;
+    border: 1px solid #c9b79a;
+    background: #fdfbf7;
+    color: #3b2c1a;
+    font-size: 0.95rem;
+    outline: none;
+    transition: 0.2s ease;
+  }
+
+  input:focus {
+    border-color: #8b5e34;
+    box-shadow: 0 0 0 3px rgba(139, 94, 52, 0.15);
+  }
+
+  button {
+    margin-top: 10px;
+    padding: 12px 15px;
+    background: #6b4423;
+    color: #fff8dc;
+    border: none;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+
+  button:hover {
+    background: #8b5e34;
+  }
+
+  p {
+    margin-top: 20px;
+    font-size: 0.95rem;
+    color: #5e4632;
+  }
+
+  a {
+    color: #6b4423;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+</style>
+
+<body>
+  <div class="signup-container">
+    <h2>Create Your Account</h2>
+    <form action="/register" method="POST">
+      <label for="username">Full Name</label>
+      <input type="text" id="username" name="username" required>
+
+      <label for="phone">Phone Number</label>
+      <input type="number" id="phone" name="phone" required>
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required>
+
+      <button type="submit">Sign Up</button>
+    </form>
+    <p>Already have an account? <a href="/login">Log In</a></p>
+  </div>
+</body>

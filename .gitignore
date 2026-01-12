@@ -1,0 +1,15 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# ML / Models
+*.h5
+*.pt
+*.pth
+
+# Node
+node_modules/
+
+# Env
+.env

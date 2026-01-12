@@ -1,0 +1,153 @@
+.heritage-theme {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: url("/images/ui bg img.jpeg") center/cover no-repeat fixed;
+  color: #4a2c0a;
+  overflow-x: hidden;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #8b5e34;
+  color: white;
+  padding: 15px 60px;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 10;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo i {
+  font-size: 1.6rem;
+  color: #fff8dc;
+}
+.logo h2 {
+  font-size: 1.4rem;
+  color: white;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+.nav-links li a {
+  text-decoration: none;
+  color: #fff8dc;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+.nav-links li a:hover {
+  color: #ffe4b5;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff8dc;
+}
+
+/* Hero Section */
+.hero-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 150px 100px 100px;
+  gap: 50px;
+}
+
+.hero-text {
+  width: 45%;
+  animation: fadeIn 1.2s ease;
+}
+
+.hero-text h1 {
+  font-size: 3.5rem;
+  color: #4a2c0a;
+  font-weight: 800;
+}
+.hero-text h1 span {
+  display: inline-block;
+  background: #8b5e34;
+  color: white;
+  padding: 5px 15px;
+  border-radius: 8px;
+}
+.hero-text p {
+  margin: 20px 0;
+  font-size: 1.1rem;
+  color: #3b2c1a;
+}
+
+.start-btn {
+  background: #8b5e34;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 12px 30px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.start-btn:hover {
+  background: #6f4724;
+}
+
+/* Hero Card */
+.hero-card {
+  width: 380px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(6px);
+  border-radius: 20px;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  animation: fadeInUp 1.5s ease;
+}
+.hero-card img {
+  width: 100%;
+  border-radius: 15px;
+  margin-bottom: 15px;
+}
+.hero-card h3 {
+  color: #4a2c0a;
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+}
+.hero-card p {
+  font-size: 1rem;
+  color: #3f2e14;
+  margin-bottom: 15px;
+}
+.restore-btn {
+  background: #8b5e34;
+  border: none;
+  color: white;
+  border-radius: 25px;
+  padding: 10px 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.restore-btn:hover {
+  background: #6f4724;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(50px); }
+  to { opacity: 1; transform: translateY(0); }
+}

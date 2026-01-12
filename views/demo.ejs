@@ -1,0 +1,247 @@
+<% layout('layouts/boilerplate') %>
+
+<style>
+  :root{
+    --heritage-tan: #cdb9a8;
+    --heritage-cream: #f6efe9;
+    --primary: #6b3f2b; /* brown */
+    --primary-foreground: #fff7f2;
+    --muted: #8d6b61;
+  }
+
+  /* Scope everything to .demo-page so boilerplate body styles don't conflict */
+  .demo-page {
+    background-image: url('/assets/parchment-bg.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    min-height: 100vh;
+  }
+
+  /* glass overlay */
+  .demo-page .overlay{
+    background-color: rgba(255,255,255,0.78);
+    backdrop-filter: blur(2px);
+    min-height: 100vh;
+  }
+
+  /* rounded card and slightly smaller padding to reduce total height */
+  .demo-page .compare-card{
+    border-radius: 20px;
+    background: var(--heritage-cream);
+    padding: 1.25rem;            /* reduced from 2rem */
+    box-shadow: 0 14px 30px rgba(0,0,0,0.18);
+  }
+
+  .demo-page .compare-frame{
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    background: #00000010;
+    max-height: 720px;          /* hard limit so card doesn't get too tall */
+  }
+
+  /* make a shorter aspect ratio so the card height is smaller (3:4 -> width : height = 4:3? we use padding formula to produce a shorter frame) */
+  .demo-page .aspect-3-4{
+    width: 100%;
+    padding-top: calc(100% * 3 / 4); /* height = width * 3/4 -> shorter than previous */
+    position: relative;
+    max-height: 680px;           /* additional safety on very wide screens */
+  }
+
+  .demo-page .compare-frame img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+
+  /* dividing bar */
+  .demo-page .divider{
+    position:absolute;
+    top:0;
+    bottom:0;
+    width:2px;
+    background: var(--primary);
+    transform: translateX(-50%);
+    cursor: ew-resize;
+    z-index:30;
+  }
+
+  .demo-page .handle{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:44px;
+    height:44px;
+    border-radius:999px;
+    background:var(--primary);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 6px 18px rgba(0,0,0,0.25);
+    z-index:40;
+  }
+
+  .btnNew {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 1.125rem; /* ~18px */
+  font-weight: 600;
+  padding: 0.9rem 2.8rem;
+  border: none;
+  border-radius: 9999px; /* pill shape */
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+/* Hover effect — slightly darker brown and lift */
+.btnNew:hover {
+  background: #5a2f1e; /* darker brown */
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* Pressed state — resets position softly */
+.btnNew:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Optional: subtle focus ring for accessibility */
+.btnNew:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(107, 63, 43, 0.4);
+}
+
+/* Optional arrow animation on hover */
+.btnNew::after {
+  content: "→";
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  opacity: 0;
+  transform: translateX(-6px);
+}
+
+.btnNew:hover::after {
+  opacity: 1;
+  transform: translateX(4px);
+}
+
+
+  .demo-page .handle > div{width:4px; height:20px; background:var(--primary-foreground); border-radius:4px}
+
+  /* small pill labels */
+  .demo-page .pill{background: rgba(107,63,43,0.9); color:var(--primary-foreground); padding:0.45rem 0.8rem; border-radius:999px; font-weight:600}
+
+  /* transparent range covers entire frame and is invisible but receives input */
+  .demo-page input[type=range]{
+    -webkit-appearance:none; appearance:none; width:100%; height:100%; position:absolute; top:0; left:0; opacity:0; cursor:ew-resize; z-index:50;
+  }
+
+  /* small responsive tweaks */
+  @media (min-width:1024px){
+    .demo-page .container-max{max-width:980px}
+  }
+
+  /* if boilerplate sets body margin/padding, ensure main spacing remains consistent */
+  .demo-page main { padding-top: 6.5rem; } /* pushes content below header; tweak if your header height differs */
+</style>
+
+<body>
+  <div class="demo-page">
+    <div class="overlay">
+
+
+      <main class="pt-32 pb-20 px-6">
+        <div class="mx-auto container-max text-center">
+          <h1 class="text-4xl md:text-5xl font-bold mb-4" style="color: rgba(107,63,43,0.12);">Experience AI Restoration</h1>
+          <p class="text-muted-foreground mb-8 text-lg" style="color:var(--muted)">Slide to compare the original damaged manuscript with the AI-restored version</p>
+
+          <div class="compare-card mx-auto max-w-3xl">
+            <div class="compare-frame aspect-3-4 rounded-2xl">
+              <!-- before image (bottom layer) -->
+              <img src="/images/ui eg original img.jpg" alt="Original damaged manuscript">
+
+              <!-- after image (clipped) -->
+              <div id="after-clip" style="position:absolute; inset:0; clip-path: inset(0 50% 0 0);">
+                <img src="/images/ui eg restored img.jpeg" alt="Restored manuscript">
+              </div>
+
+              <!-- divider + handle -->
+              <div id="divider" class="divider" style="left:50%">
+                <div class="handle" style="left:50%">
+                  <div></div>
+                </div>
+              </div>
+
+              <!-- top-left / top-right labels -->
+              <div style="position:absolute; left:1rem; top:1rem; z-index:60;" class="pill">Before</div>
+              <div style="position:absolute; right:1rem; top:1rem; z-index:60;" class="pill">After</div>
+
+              <!-- invisible range for interactions -->
+              <input id="range" type="range" min="0" max="100" value="50">
+            </div>
+          </div>
+
+          <!-- CTA -->
+          <div class="text-center mt-6">
+            <p class="text-lg mb-4" style="color:var(--muted)">Ready to restore your own historical documents?</p>
+            <a href="/restore" class="inline-flex items-center gap-3 rounded-full px-10 py-3" >
+             <button class ="btnNew">Try it Yourself</button>
+            </a>
+          </div>
+
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const range = document.getElementById('range');
+      const afterClip = document.getElementById('after-clip');
+      const divider = document.getElementById('divider');
+
+      function update(pos){
+        // pos is 0..100
+        const clipPercent = 100 - pos; // inset right value
+        afterClip.style.clipPath = `inset(0 ${clipPercent}% 0 0)`;
+        divider.style.left = pos + '%';
+        // center the handle div inside divider
+        const handle = divider.querySelector('.handle');
+        if(handle) handle.style.left = '50%';
+      }
+
+      range.addEventListener('input', (e)=>{
+        update(e.target.value);
+      });
+
+      // allow dragging the handle/divider itself with pointer events
+      let dragging = false;
+      const rectWrapper = divider.parentElement; // the .compare-frame
+
+      divider.addEventListener('pointerdown', (e)=>{ dragging = true; e.target.setPointerCapture(e.pointerId); });
+      window.addEventListener('pointerup', ()=>{ dragging = false; });
+      window.addEventListener('pointermove', (e)=>{
+        if(!dragging) return;
+        const rect = rectWrapper.getBoundingClientRect();
+        let x = e.clientX - rect.left;
+        let pct = Math.max(0, Math.min(1, x / rect.width)) * 100;
+        range.value = pct;
+        update(pct);
+      });
+
+      // initial
+      update(range.value);
+    })();
+  </script>
+</body>

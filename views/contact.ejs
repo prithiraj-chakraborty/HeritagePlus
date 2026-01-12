@@ -1,0 +1,254 @@
+<% layout('layouts/boilerplate') %>
+
+<style>
+  /* Page background + spacing */
+  .contact-wrap {
+    min-height: 100vh;
+    padding: 120px 0 80px; /* clears the fixed navbar */
+    background: transparent; /* your heritage-theme bg shows through */
+    color: #3b2c1a;
+  }
+
+  /* Title + subtitle */
+  .contact-title {
+    text-align: center;
+    margin-bottom: 14px;
+    font-weight: 800;
+    font-size: clamp(32px, 5vw, 48px);
+    color: rgba(59,44,26,0.88);
+  }
+  .contact-subtitle {
+    text-align: center;
+    color: rgba(59,44,26,0.65);
+    margin-bottom: 40px;
+    font-size: clamp(14px, 2.2vw, 18px);
+  }
+
+  /* Card Container */
+  .contact-cols {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  /* Contact Cards */
+  .contact-card {
+    background: rgba(255,255,255,0.92);
+    border-radius: 20px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+    padding: 24px 26px;
+    backdrop-filter: blur(2px);
+    flex: 0 0 44%; /* reduced width */
+    max-width: 44%;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .contact-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 32px rgba(0,0,0,0.15);
+  }
+
+  .contact-card h4 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    color: #3b2c1a;
+    margin-bottom: 18px;
+  }
+  .contact-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    background: #f1e7df;
+    color: #8b5e34;
+    font-size: 15px;
+  }
+
+  /* Form controls */
+  .form-label {
+    color: #6f5847;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .form-control {
+    border-radius: 10px;
+    border: 1px solid #e5d8cc;
+    background: #fffdfa;
+    padding: 10px 12px;
+  }
+
+  .form-control:focus {
+    border-color: #b88961;
+    box-shadow: 0 0 0 0.15rem rgba(184,137,97,0.15);
+  }
+
+  textarea.form-control {
+    min-height: 140px;
+  }
+
+  /* Button */
+  .btn-heritage {
+    background: #8b5e34;
+    color: #fff8dc;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-weight: 700;
+    transition: background 0.25s ease, transform 0.25s ease;
+  }
+  .btn-heritage:hover {
+    background: #6f4724;
+    transform: translateY(-1px);
+  }
+
+  /* Info list */
+  .info-block h6 {
+    color: #4a2b15;
+    font-weight: 700;
+    margin-top: 16px;
+  }
+  .info-block p {
+    color: #6d4c3d;
+    margin-bottom: 6px;
+    line-height: 1.6;
+  }
+
+  /* Validation feedback */
+  .invalid-feedback {
+    color: #d12d2d !important;
+    font-size: 0.9rem;
+  }
+  .valid-feedback {
+    color: #1d8f3b !important;
+    font-size: 0.9rem;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 1200px) {
+    .contact-card {
+      flex: 0 0 48%;
+      max-width: 48%;
+    }
+  }
+
+  @media (max-width: 992px) {
+    .contact-card {
+      flex: 0 0 80%;
+      max-width: 80%;
+    }
+    .contact-cols {
+      gap: 24px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .contact-card {
+      flex: 0 0 100%;
+      max-width: 100%;
+      padding: 22px;
+    }
+  }
+</style>
+
+<div class="contact-wrap">
+  <div class="container">
+    <h1 class="contact-title">Contact Us</h1>
+    <p class="contact-subtitle">
+      Have questions about heritage restoration? We're here to help.
+    </p>
+
+    <div class="contact-cols">
+      <!-- Left: Form -->
+      <div class="contact-card contact-form">
+        <h4>
+          <span class="contact-icon">💬</span>
+          Send us a Message
+        </h4>
+
+        <form action="/contact" method="POST" novalidate class="needs-validation" id="contactForm">
+          <div class="mb-3">
+            <label for="name" class="form-label">Name</label>
+            <input id="name" name="name" type="text" class="form-control" placeholder="Your full name" required>
+            <div class="valid-feedback">Looks good!</div>
+            <div class="invalid-feedback">Please enter your name.</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input id="email" name="email" type="email" class="form-control" placeholder="your@email.com" required>
+            <div class="valid-feedback">Looks good!</div>
+            <div class="invalid-feedback">Please enter a valid email.</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="subject" class="form-label">Subject</label>
+            <input id="subject" name="subject" type="text" class="form-control" placeholder="Subject" required>
+            <div class="valid-feedback">Looks good!</div>
+            <div class="invalid-feedback">Please enter a subject.</div>
+          </div>
+
+          <div class="mb-4">
+            <label for="message" class="form-label">Message</label>
+            <textarea id="message" name="message" class="form-control" placeholder="Tell us how we can help..." required></textarea>
+            <div class="valid-feedback">Looks good!</div>
+            <div class="invalid-feedback">Please write a message.</div>
+          </div>
+
+          <button type="submit" class="btn btn-heritage">Send Message</button>
+        </form>
+      </div>
+
+      <!-- Right: Info -->
+      <div class="contact-card">
+        <h4>
+          <span class="contact-icon">✉️</span>
+          Get in Touch
+        </h4>
+
+        <div class="info-block">
+          <h6>Email</h6>
+          <p>support@aiheritage.com</p>
+
+          <h6>Working Hours</h6>
+          <p>Monday – Friday: 9:00 AM – 6:00 PM<br>Saturday – Sunday: Closed</p>
+
+          <h6>Response Time</h6>
+          <p>We typically respond within 24–48 hours.</p>
+
+          <h6>Address</h6>
+          <p>123 Memory Lane, Kolkata, West Bengal, India</p>
+
+          <h6>Follow Us</h6>
+          <p>
+            <a href="#" class="link-underline link-underline-opacity-0">Facebook</a> ·
+            <a href="#" class="link-underline link-underline-opacity-0">Instagram</a> ·
+            <a href="#" class="link-underline link-underline-opacity-0">Twitter</a>
+          </p>
+        </div>
+      </div>
+    </div> <!-- /contact-cols -->
+  </div>
+</div>
+
+<script>
+  // Bootstrap-style client validation
+  (() => {
+    'use strict';
+    const forms = document.querySelectorAll('.needs-validation');
+    Array.from(forms).forEach(form => {
+      form.addEventListener('submit', evt => {
+        if (!form.checkValidity()) {
+          evt.preventDefault();
+          evt.stopPropagation();
+        }
+        form.classList.add('was-validated');
+      }, false);
+    });
+  })();
+</script>
